@@ -1,0 +1,21 @@
+{
+  "team": "C2-Dat",
+  "phase": "private",
+  "headline": 71.77,
+  "sub": {
+    "correct": 0.5825,
+    "quality": 0.7354,
+    "error": 1.0,
+    "latency": 0.0039,
+    "cost": 0.0,
+    "drift": 0.1794,
+    "prompt": 0.6642
+  },
+  "diag_f1": 0.778,
+  "n": 80,
+  "n_correct": 43,
+  "judge_mode": "offline",
+  "weights_hash": "e81a8ed58d93",
+  "key_hash": "7e3905b75db0",
+  "sig": "1f0d1ce8e2fe3f631dc48f2cbc84ecc78f8684ef43921007339c8178b2240367"
+}

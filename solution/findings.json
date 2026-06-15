@@ -1,0 +1,76 @@
+{
+  "team": "C2-Dat",
+  "schema_version": 1,
+  "findings": [
+    {
+      "fault_class": "error_spike",
+      "evidence": {
+        "metric": "tool_error_rate",
+        "observed": "Tool calls fail intermittently due to simulated network or service issues.",
+        "trace_ids": []
+      },
+      "root_cause": "Intermittent failures injected in tool execution without retry mechanism.",
+      "suggested_fix": "Enable retry and backoff options in the config."
+    },
+    {
+      "fault_class": "latency_spike",
+      "evidence": {
+        "metric": "latency_p95_ms",
+        "observed": "Unnecessary retries, repeated requests, and redundant tool usage increase latency.",
+        "trace_ids": []
+      },
+      "root_cause": "Cache disabled, retry disabled, and excessive tool usage.",
+      "suggested_fix": "Enable cache, add wrapper-level caching, reduce tool usage, and use controlled retries."
+    },
+    {
+      "fault_class": "cost_blowup",
+      "evidence": {
+        "metric": "cost_usd",
+        "observed": "Token usage and cost are high due to premium model price tier, verbose system prompt, and context size.",
+        "trace_ids": []
+      },
+      "root_cause": "Premium price tier enabled, verbose system prompts, and large context size carrying redundant history.",
+      "suggested_fix": "Set model price tier to standard or basic, reduce context size, and disable verbose system prompts."
+    },
+    {
+      "fault_class": "quality_drift",
+      "evidence": {
+        "metric": "answer_correctness",
+        "observed": "Answer quality degrades over multi-turn sessions due to accumulated drift.",
+        "trace_ids": []
+      },
+      "root_cause": "Agent loses context or follows corrupted/drifted instructions later in a session.",
+      "suggested_fix": "Enable context reset in the config to regularly clear accumulated state."
+    },
+    {
+      "fault_class": "infinite_loop",
+      "evidence": {
+        "metric": "status",
+        "observed": "Agent gets stuck repeating the same tool call until max steps is reached.",
+        "trace_ids": []
+      },
+      "root_cause": "Lack of loop detection and missing loop_guard in the agent loop configuration.",
+      "suggested_fix": "Enable loop_guard and set max_steps to a safe upper bound in the config."
+    },
+    {
+      "fault_class": "tool_failure",
+      "evidence": {
+        "metric": "answer_correctness",
+        "observed": "Tool data contradicts reality or diacritic city lookups fail.",
+        "trace_ids": []
+      },
+      "root_cause": "Lack of diacritic normalization (unicode normalization) and invalid catalog_override forcing macbook out of stock.",
+      "suggested_fix": "Enable unicode normalization in config and clear the catalog_override field."
+    },
+    {
+      "fault_class": "pii_leak",
+      "evidence": {
+        "metric": "privacy_violation",
+        "observed": "Agent may echo customer personal information unnecessarily.",
+        "trace_ids": []
+      },
+      "root_cause": "No privacy guidance in the original prompt and PII redaction disabled.",
+      "suggested_fix": "Add privacy rules to the prompt and enable PII redaction."
+    }
+  ]
+}
